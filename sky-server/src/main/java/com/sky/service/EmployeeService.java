@@ -22,4 +22,6 @@ public interface EmployeeService {
     void save(EmployeeDTO employeeDto);
 
     PageResult page(EmployeePageQueryDTO employeePageQueryDTO);
+
+    void StartOrStop(Integer status, Long id);
 }
