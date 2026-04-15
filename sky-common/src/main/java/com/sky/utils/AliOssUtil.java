@@ -8,6 +8,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import java.io.ByteArrayInputStream;
+import java.util.UUID;
 
 @Data
 @AllArgsConstructor
@@ -19,6 +20,20 @@ public class AliOssUtil {
     private String accessKeySecret;
     private String bucketName;
 
+
+    // ===================== 新增方法：截取后缀 + 生成唯一文件名 =====================
+    /**
+     * 生成唯一文件名（防止图片覆盖）
+     * @param originalFilename 原始文件名 如：abc.jpg
+     * @return 唯一文件名 如：550e8400-e29b-41d4-a716-446655440000.jpg
+     */
+    public static String generateFileName(String originalFilename) {
+        // 截取文件后缀（.jpg / .png / .jpeg）
+        String suffix = originalFilename.substring(originalFilename.lastIndexOf("."));
+        // UUID + 后缀 组成唯一文件名
+        return UUID.randomUUID() + suffix;
+    }
+
     /**
      * 文件上传
      *
@@ -26,6 +41,7 @@ public class AliOssUtil {
      * @param objectName
      * @return
      */
+
     public String upload(byte[] bytes, String objectName) {
 
         // 创建OSSClient实例。
@@ -62,6 +78,8 @@ public class AliOssUtil {
                 .append(objectName);
 
         log.info("文件上传到:{}", stringBuilder.toString());
+
+
 
         return stringBuilder.toString();
     }

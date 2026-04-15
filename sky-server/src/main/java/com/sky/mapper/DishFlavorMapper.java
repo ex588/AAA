@@ -1,0 +1,28 @@
+package com.sky.mapper;
+
+import com.sky.entity.DishFlavor;
+import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
+
+@Mapper
+public interface DishFlavorMapper {
+    /**
+     * 批量插入口味数据
+     * @param dishFlavors
+     */
+
+    /**
+     * 批量插入口味数据
+     * @param dishFlavors 口味列表
+     */
+    void insertBatch(@Param("dishFlavors") List<DishFlavor> dishFlavors);
+
+    /**
+     * 根据菜品ID删除口味数据
+     * @param dishId 菜品ID
+     */
+    void deleteByDishId(Long dishId);
+}
