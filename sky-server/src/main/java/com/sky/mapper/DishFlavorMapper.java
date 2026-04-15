@@ -1,9 +1,12 @@
 package com.sky.mapper;
 
+import com.sky.annotation.AutoFill;
 import com.sky.entity.DishFlavor;
+import com.sky.enumeration.OperationType;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;
 
@@ -18,6 +21,7 @@ public interface DishFlavorMapper {
      * 批量插入口味数据
      * @param dishFlavors 口味列表
      */
+    @AutoFill(OperationType.INSERT)
     void insertBatch(@Param("dishFlavors") List<DishFlavor> dishFlavors);
 
     /**

@@ -27,8 +27,6 @@ public interface DishMapper {
     @AutoFill(value = OperationType.INSERT)
     void insert(Dish dish);
 
-    @AutoFill(value = OperationType.INSERT)
-    void insertFlavor(DishFlavor flavor);
 
 
     Page<DishVO> pageQuery(DishPageQueryDTO dishPageQueryDTO);

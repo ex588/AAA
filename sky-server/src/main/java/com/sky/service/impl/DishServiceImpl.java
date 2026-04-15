@@ -77,31 +77,29 @@ public class DishServiceImpl implements DishService {
     @Override
 
     public void deleteBatch(List<Long> ids) {
-        // 1. 判断要删除的菜品id集合是否为空
-        if (ids != null && ids.size() > 0){
-            // 2. 遍历每一个要删除的菜品id
+            // 1. 遍历每一个要删除的菜品id
             for (Long id : ids) {
-                // 3. 根据id查询当前菜品信息
+                // 2. 根据id查询当前菜品信息
                 Dish dish = dishMapper.getById(id);
 
-                // 4. 判断：如果菜品是起售中，不能删除
+                // 3. 判断：如果菜品是起售中，不能删除
                 if (dish.getStatus() == StatusConstant.ENABLE){
                     throw new RuntimeException("当前菜品正在起售中，不能删除");
                 }
 
-                // 5. 判断：菜品是否关联了套餐（关联则不能删除）
+                // 4. 判断：菜品是否关联了套餐（关联则不能删除）
                 List<Long> setmealIds = setmealDishMapper.getSetmealIdsByDishIds(ids);
                 if (setmealIds != null && setmealIds.size() > 0){
                     throw new RuntimeException("当前菜品关联了套餐，不能删除");
                 }
 
-                // 6. 执行删除：先删除菜品本身
+                // 5. 执行删除：先删除菜品本身
                 dishMapper.delete(id);
 
-                // 7. 执行删除：再删除菜品对应的口味数据
+                // 6. 执行删除：再删除菜品对应的口味数据
                 dishFlavorMapper.deleteByDishId(id);
             }
         }
-    }
+
 
 }
