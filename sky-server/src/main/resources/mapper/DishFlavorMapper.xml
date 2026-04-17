@@ -6,8 +6,8 @@
     <insert id="insertBatch">
         INSERT INTO dish_flavor (dish_id, name, value)
         VALUES
-        <foreach collection="dishFlavors" item="flavor" separator=",">
-            (#{flavor.dishId}, #{flavor.name}, #{flavor.value})
+        <foreach collection="dishFlavors" item="item" separator=",">
+            (#{item.dishId}, #{item.name}, #{item.value})
         </foreach>
     </insert>
 
@@ -15,6 +15,12 @@
     <delete id="deleteByDishId">
         DELETE FROM dish_flavor WHERE dish_id = #{dishId}
     </delete>
+
+    <!-- 根据菜品ID查询口味 -->
+    <select id="getByDishId" resultType="com.sky.entity.DishFlavor">
+        SELECT * FROM dish_flavor WHERE dish_id = #{dishId}
+    </select>
+
 
 
 </mapper>

@@ -21,12 +21,19 @@ public interface DishFlavorMapper {
      * 批量插入口味数据
      * @param dishFlavors 口味列表
      */
-    @AutoFill(OperationType.INSERT)
-    void insertBatch(@Param("dishFlavors") List<DishFlavor> dishFlavors);
+
+    void insertBatch(List<DishFlavor> dishFlavors);
 
     /**
      * 根据菜品ID删除口味数据
      * @param dishId 菜品ID
      */
     void deleteByDishId(Long dishId);
+
+    /**
+     * 根据菜品ID查询口味数据
+     * @param dishId 菜品ID
+     * @return
+     */
+    List<DishFlavor> getByDishId(Long dishId);
 }
